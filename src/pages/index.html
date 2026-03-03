@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trò Chơi Đoán Số</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+            width: 100px;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Trò Chơi Đoán Số</h1>
+    <p>Hệ thống đã chọn một số từ 1 đến 100.</p>
+    <p>Bạn có <span id="remaining">10</span> lượt đoán.</p>
+
+    <input type="number" id="guessInput" min="1" max="100" placeholder="Nhập số...">
+    <button onclick="checkGuess()">Đoán</button>
+
+    <div id="message"></div>
+
+    <script>
+       
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        let remainingTurns = 10;
+        let gameOver = false;
+
+        function checkGuess() {
+            if (gameOver) return;
+
+            const guess = Number(document.getElementById("guessInput").value);
+            const message = document.getElementById("message");
+            const remaining = document.getElementById("remaining");
+
+            if (!guess || guess < 1 || guess > 100) {
+                message.textContent = "Vui lòng nhập số từ 1 đến 100!";
+                return;
+            }
+
+            remainingTurns--;
+
+            if (guess < randomNumber) {
+                message.textContent = "Bạn đoán quá thấp!";
+            } else if (guess > randomNumber) {
+                message.textContent = "Bạn đoán quá cao!";
+            } else {
+                message.textContent = "🎉 Chúc mừng! Bạn đã đoán đúng!";
+                gameOver = true;
+                return;
+            }
+
+            remaining.textContent = remainingTurns;
+
+            if (remainingTurns === 0 && guess !== randomNumber) {
+                message.textContent = 
+                    "Bạn đã hết lượt! Số đúng là " + randomNumber + ".";
+                gameOver = true;
+            }
+
+            document.getElementById("guessInput").value = "";
+        }
+    </script>
+
+</body>
+</html>

@@ -55,19 +55,19 @@
 		
 		component: './baitap2',
 	},
-	// DANH MUC HE THONG
-	// {
-	// 	name: 'DanhMuc',
-	// 	path: '/danh-muc',
-	// 	icon: 'copy',
-	// 	routes: [
-	// 		{
-	// 			name: 'ChucVu',
-	// 			path: 'chuc-vu',
-	// 			component: './DanhMuc/ChucVu',
-	// 		},
-	// 	],
-	// },
+	{
+		path: '/baitap3',
+		name: 'baitap3',
+		
+		component: './baitap3',
+	},
+	{
+		path: '/baitap4',
+		name: 'baitap4',
+		
+		component: './baitap4',
+	},
+	
 
 	{
 		path: '/notification',

@@ -1,99 +1,48 @@
-import { initOneSignal } from '@/services/base/api';
-import { AppModules } from '@/services/base/constant';
-import { currentRole, oneSignalClient, oneSignalRole } from '@/utils/ip';
-import { useEffect, useState } from 'react';
-import { useAuth } from 'react-oidc-context';
-import OneSignal from 'react-onesignal';
+import React, { useEffect, useState } from "react";
+import { initOneSignal } from "@/services/base/api";
+import { currentRole, oneSignalClient, oneSignalRole } from "@/utils/ip";
+import { useAuth } from "react-oidc-context";
+import OneSignal from "react-onesignal";
 
-const OneSignalBounder = (props: { children: React.ReactNode }) => {
-	const [oneSignalId, setOneSignalId] = useState<string | null | undefined>();
-	const auth = useAuth();
-	const iframeSource = AppModules[oneSignalRole].url;
-	// let iframe: HTMLIFrameElement | null = null;
+type Props = {
+  children: React.ReactNode;
+};
 
-	const getUserIdOnesignal = async () => {
-		if (!!oneSignalClient) {
-			await OneSignal.init({
-				appId: oneSignalClient,
-			});
-			const id = await OneSignal.getUserId();
-			setOneSignalId(id);
-		}
-	};
+const OneSignalBounder: React.FC<Props> = (props) => {
+  const auth = useAuth();
+  const [oneSignalId, setOneSignalId] = useState<string | null>(null);
 
-	/** Show Popup center screen */
-	const showPopup = (url: string, w: number = 600, h: number = 400) => {
-		// Fixes dual-screen position                             Most browsers      Firefox
-		const dualScreenLeft = window.screenLeft !== undefined ? window.screenLeft : window.screenX;
-		const dualScreenTop = window.screenTop !== undefined ? window.screenTop : window.screenY;
+  const getUserIdOnesignal = async () => {
+    if (typeof window === "undefined") return;
+    if (window.location.hostname === "localhost") return;
 
-		const width = window.innerWidth
-			? window.innerWidth
-			: document.documentElement.clientWidth
-			? document.documentElement.clientWidth
-			: screen.width;
-		const height = window.innerHeight
-			? window.innerHeight
-			: document.documentElement.clientHeight
-			? document.documentElement.clientHeight
-			: screen.height;
+    if (oneSignalClient) {
+      await OneSignal.init({
+        appId: oneSignalClient,
+      });
 
-		const systemZoom = width / window.screen.availWidth;
-		const left = (width - w) / 2 / systemZoom + dualScreenLeft;
-		const top = (height - h) / 2 / systemZoom + dualScreenTop;
-		window.open(
-			url,
-			'_blank',
-			`scrollbars=yes,
-						width=${w / systemZoom}, 
-						height=${h / systemZoom}, 
-						top=${height}, 
-						left=${left}
-						`,
-		);
-	};
+      const id = await OneSignal.getUserId();
+      setOneSignalId(id ?? null);
+    }
+  };
 
-	/** Nhận message từ trang handle OneSignal */
-	const receiveMessage = (e: any) => {
-		// console.log(`received message: ${e.data} from ${iframeSource}`);
-		if (iframeSource?.includes(e.origin)) {
-			if (e.data === false) {
-				// console.log('user not subscribed to mainsite, lets prompt');
-				showPopup(`${iframeSource}notification/subscribe`);
-			} else if (e.data) setOneSignalId(e.data);
-			// if (iframe) iframe.remove();
-		}
-	};
+  useEffect(() => {
+    if (oneSignalRole.valueOf() === currentRole.valueOf()) {
+      getUserIdOnesignal();
+    }
+  }, []);
 
-	useEffect(() => {
-		// Nếu đây là trang handle OneSignal
-		if (oneSignalRole.valueOf() === currentRole.valueOf()) getUserIdOnesignal();
-		else if (iframeSource) {
-			// window.addEventListener('message', receiveMessage, false);
-			// showPopup(`${iframeSource}notification/subscribe`, 1, 1);
-			// iframe = document.createElement('iframe');
-			// iframe.setAttribute('src', `${iframeSource}notification/check?source=${window.location.origin}`);
-			// iframe.style.display = 'none';
-			// document.body.appendChild(iframe);
-		}
-	}, []);
+  useEffect(() => {
+    if (oneSignalId && auth.user?.access_token) {
+      try {
+        initOneSignal({ playerId: oneSignalId });
+      } catch (er) {
+        console.log(er);
+      }
+    }
+  }, [oneSignalId, auth.user?.access_token]);
 
-	/**
-	 * Init OneSignal playerId with auth User
-	 */
-	useEffect(() => {
-		if (oneSignalId) {
-			if (auth.user?.access_token) {
-				try {
-					initOneSignal({ playerId: oneSignalId });
-				} catch (er) {
-					console.log(er);
-				}
-			}
-		}
-	}, [oneSignalId, auth.user?.access_token]);
-
-	return <>{props.children}</>;
+  return <>{props.children}</>;
 };
 
 export default OneSignalBounder;

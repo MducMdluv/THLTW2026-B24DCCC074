@@ -67,6 +67,12 @@
 		
 		component: './baitap4',
 	},
+	{
+		path: '/baitap5',
+		name: 'baitap5',
+		
+		component: './baitap5',
+	},
 	
 
 	{

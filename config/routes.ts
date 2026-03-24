@@ -73,7 +73,12 @@
 		
 		component: './baitap5',
 	},
-	
+	{
+		path: '/baitap6',
+		name: 'baitap6',
+		
+		component: './baitap6',
+	},
 
 	{
 		path: '/notification',

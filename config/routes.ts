@@ -85,6 +85,13 @@
 		
 		component: './baitap7',
 	},
+	
+	{
+		path: '/baitap8',
+		name: 'baitap8',
+		
+		component: './baitap8',
+	},
 
 
 	{

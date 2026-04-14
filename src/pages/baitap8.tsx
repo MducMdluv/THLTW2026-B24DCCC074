@@ -17,7 +17,6 @@ import { PieChart, Pie, Tooltip } from "recharts";
 
 const { TabPane } = Tabs;
 
-/* ================= DATA ================= */
 const initialData = [
   {
     id: 1,
@@ -107,7 +106,6 @@ export default function BaiTap8() {
     { name: "Di chuyển", value: total.transport },
   ];
 
-  /* ================= ADMIN ================= */
   const onFinish = (values: any) => {
     setDestinations([
       ...destinations,
@@ -126,7 +124,6 @@ export default function BaiTap8() {
     setDestinations(destinations.filter((i) => i.id !== id));
   };
 
-  /* ================= STATS ================= */
   const statsByMonth = history.reduce((acc: any, item) => {
     const month = new Date(item.date).getMonth() + 1;
     acc[month] = (acc[month] || 0) + 1;
@@ -143,7 +140,6 @@ export default function BaiTap8() {
     return acc;
   }, {});
 
-  /* ================= UI ================= */
   return (
     <div style={{ padding: 20 }}>
       <Tabs defaultActiveKey="1">

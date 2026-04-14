@@ -92,6 +92,12 @@
 		
 		component: './baitap8',
 	},
+	{
+		path: '/Baitap9',
+		name: 'Baitap9',
+		
+		component: './Baitap9',
+	},
 
 
 	{

@@ -98,6 +98,12 @@
 		
 		component: './Baitap9',
 	},
+	{
+		path: '/Baitap10',
+		name: 'Baitap10',
+		
+		component: './Baitap10',
+	},
 
 
 	{

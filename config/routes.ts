@@ -104,6 +104,12 @@
 		
 		component: './Baitap10',
 	},
+	{
+		path: '/Baitap11',
+		name: 'Baitap11',
+		
+		component: './Baitap11',
+	},
 
 
 	{
